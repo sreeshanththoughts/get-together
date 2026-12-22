@@ -1,8 +1,12 @@
-import { createHmac, timingSafeEqual, randomBytes } from 'node:crypto'
+import { createHmac, timingSafeEqual, randomBytes, scryptSync } from 'node:crypto'
 import { cloud } from '../cloud.js'
 
 const name = '__Host-kutumba'
 const ttl = 8 * 3600
+let archiveKey
+function derive(password){
+  return scryptSync(password,'df2f0a12259ae639205b3dde3dd14d7b96273d524cee8059',32,{N:32768,r:8,p:3,maxmem:67108864}).toString('hex')
+}
 function equal(a,b) {
   const x = Buffer.from(a), y = Buffer.from(b)
   return x.length === y.length && timingSafeEqual(x,y)
@@ -13,8 +17,9 @@ export default async function handler(req,res) {
   if (req.method !== 'POST') return fail(405,'POST required')
   if (req.headers.origin !== 'https://' + req.headers.host ||
       req.headers['content-type']?.split(';')[0] !== 'application/json') return fail(403,'Invalid origin')
-  const key = process.env.ORGANIZER_KEY?.trim()
-  if (!key || !/^[a-f0-9]{64}$/.test(key)) return fail(503,'Organizer access is not configured.')
+  const password = process.env.ORGANIZER_KEY?.trim()
+  if (!password || password.length < 12) return fail(503,'Organizer access is not configured.')
+  const key = archiveKey || derive(password)
   const { action, args = {}, secret } = req.body || {}
   const sign = value => createHmac('sha256',key).update('kutumba-session-v1:' + value).digest('hex')
   const cookie = (value,seconds) => res.setHeader('Set-Cookie',name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+seconds)
@@ -24,9 +29,9 @@ export default async function handler(req,res) {
     return res.json(true)
   }
   if (action === 'login') {
-    if (typeof secret !== 'string' || !equal(secret,key)) return fail(401,'Invalid organizer key.')
-    try { await cloud('login',{},key) }
+    try { if (!archiveKey) { await cloud('login',{},key); archiveKey=key } }
     catch { return fail(503,'Could not unlock the event. Check the configured key and database.') }
+    if (typeof secret !== 'string' || !equal(secret,password)) return fail(401,'Invalid organizer key.')
     const value = (now+ttl)+'.'+randomBytes(16).toString('hex')
     cookie(value+'.'+sign(value),ttl)
     return res.json(true)
