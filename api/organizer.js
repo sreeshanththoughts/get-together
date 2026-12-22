@@ -18,7 +18,8 @@ export default async function handler(req,res) {
   if (req.headers.origin !== 'https://' + req.headers.host ||
       req.headers['content-type']?.split(';')[0] !== 'application/json') return fail(403,'Invalid origin')
   const password = process.env.ORGANIZER_KEY?.trim()
-  if (!password || password.length < 12) return fail(503,'Organizer access is not configured.')
+  if (!password) return fail(503,'Production organizer secret is unavailable.')
+  if (password.length < 12) return fail(503,'The configured organizer secret is too short.')
   const key = archiveKey || derive(password)
   const { action, args = {}, secret } = req.body || {}
   const sign = value => createHmac('sha256',key).update('kutumba-session-v1:' + value).digest('hex')
