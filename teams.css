@@ -1,0 +1,16 @@
+.games details{background:white;border-radius:16px;margin:10px 0;padding:0 15px;border:1px solid #cedad3}
+.games summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:58px}
+.games summary b{float:right;margin-left:8px}
+.games .team{border-left:8px solid #d58b18}
+.games .team1{border-left-color:#b44d71}
+.games .team2{border-left-color:#266897}
+.games .team3{border-left-color:#d35929}
+.games .live{background:#fff1c9}
+.games form h2,.games section h2{margin-top:8px}
+.games select{font:inherit;font-weight:500;display:block;width:100%;max-width:100%;border:2px solid #8a9992;color:inherit;border-radius:12px;padding:10px;background:white;min-height:56px;margin:8px 0}
+.games .pick{display:flex;align-items:center;gap:12px;min-height:48px}
+.games input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:#12604d}
+.games .clock{font-size:2.5rem;justify-content:center;font-variant-numeric:tabular-nums}
+.games [role=alert]{position:sticky;top:5px;z-index:2}
+.games form,.games fieldset,.games details{min-width:0}
+@media(max-width:500px){nav button svg{display:none}nav{gap:5px}nav button{font-size:1.05rem}}
