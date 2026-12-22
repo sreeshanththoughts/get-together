@@ -1,0 +1,11 @@
+.vercel
+
+node_modules/
+temp_audio/
+temp_slides/
+
+.env*
+!.env.example
+dist/
+
+.event/

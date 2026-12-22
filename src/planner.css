@@ -1,0 +1,46 @@
+.crm .content{min-width:0}
+.crm .content .metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.crm .content .metrics a{padding:15px}
+.crm .content .metrics b{font-size:clamp(19px,2vw,28px)}
+.crm .rail{overflow:auto}
+.crm .rail a,.crm .brand{flex:none;white-space:nowrap}
+.crm .slot{display:flex;align-items:center;gap:10px;background:white;margin:8px 0;padding:8px;border:1px solid #dfe7e1;border-radius:16px}
+.crm .slot .entry{flex:1;min-width:0;border:none;align-items:start}
+.crm .slot>div{display:grid;gap:4px}
+.crm .slot .light{padding:5px;width:40px;min-height:40px}
+.crm .drag-handle,.crm .play .drag-handle{touch-action:none;user-select:none;cursor:grab;color:#19473b;background:#eef4ef;min-height:40px;font-size:16px;padding:8px;margin:0}
+.crm .play .player-chip{display:flex;align-items:stretch;gap:4px;margin:5px 0}
+.crm .play .spare .player-chip{flex:0 1 auto;margin:0}
+.crm .play .player-chip .drag-handle{min-height:36px;padding:6px 8px;font-size:14px}
+.crm .play .player-chip .player-name{flex:1;min-width:0;touch-action:pan-y;justify-content:start;text-align:left;font-weight:550;white-space:normal;overflow-wrap:anywhere}
+.crm .play .drag-handle[aria-pressed=true]{background:#145047;color:white}
+.crm .schedule form{margin:12px 0}
+.crm .schedule [role=status]{position:sticky;top:4px;z-index:3;background:#e8f6dd;color:#184f3e;border-radius:10px;font-weight:600}
+.crm .schedule [role=status]:not(:empty){padding:8px 12px}
+.drag-chip{pointer-events:none;position:fixed;z-index:200;transform:translate(-50%,-120%);font:600 14px system-ui;color:white;background:#165548;border-radius:12px;padding:9px;max-width:230px}
+.crm .over{outline:3px solid #358756;background:#edffe9}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.roster{padding:12px;background:white;border:1px solid #dae6e1;border-top:5px solid #d29226;border-radius:14px;min-height:110px;overflow-wrap:anywhere}
+.tone1{border-top-color:#c35c84}.tone2{border-top-color:#307bad}.tone3{border-top-color:#25967a}
+.roster>small{display:block;margin:5px 0 10px}
+.spare,.destinations{display:flex;flex-wrap:wrap;gap:6px}
+.destinations{position:sticky;top:8px;z-index:3;background:#e7f3da;align-items:center;border-radius:14px;padding:10px;box-shadow:0 5px 15px #153e3320}
+.crm .play .destinations button{padding:8px;font-size:14px;margin:0}
+.crm .ideas{background:#fff;border:1px solid #dbe6df;padding:0 14px;border-radius:14px}
+.ideas summary{padding:14px 0;cursor:pointer;font-weight:650}
+.ideas>div{padding:12px 0;border-top:1px solid #e1e7e2}
+.crm .ideas p{margin:5px 0}
+.crm .suggestions{background:#edf5ef;border-radius:12px;padding:10px;margin-top:8px}
+.crm .suggestions .entry{padding:9px;background:transparent}
+.crm .play .hunt-link{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0}
+.crm .play .hunt-link label{flex:1 1 220px;margin:0;min-width:0}
+.crm .play .hunt form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.crm .play .hunt label{flex:1 1 175px;margin:0;min-width:0}
+.crm .play .hunt .roster button.plain{min-height:30px;margin:2px;padding:4px 9px}
+.crm .play .hunt .roster>div{display:flex;align-items:center;justify-content:space-between}
+.crm .play nav button{flex:1 1 auto}
+.crm .play fieldset,.crm .play main{min-width:0}
+.crm .play .games .guide p{max-width:76ch}
+@media(max-width:1140px){.crm .content .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.crm .content .metrics a{margin-bottom:3px}.crm .content .metrics{margin-bottom:16px}}
+@media(max-width:980px){.crm .rail{position:static;overflow-x:auto}.crm .rail a{flex:none}.crm .content{max-width:100vw}.crm .columns>*{min-width:0}}
+@media(max-width:740px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roster{padding:8px}.crm .content .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.crm .content .metrics a:last-child{grid-column:1/-1}.crm .slot .entry{display:block;padding:5px 0}.crm .slot{gap:7px;padding:7px}.crm .schedule time{display:block;font-size:13px}.crm .slot .drag-handle{padding:7px}.crm .play nav button{padding:7px 4px;font-size:13px}.crm .play nav{gap:2px}.crm .play .games summary{font-size:15px}.crm .play .row{flex-wrap:wrap}.crm .play .player-chip .drag-handle{font-size:13px;padding:6px 5px}.crm .top{flex-wrap:wrap}.crm .play button{overflow-wrap:anywhere}.crm .play .games details{padding:0 10px}.crm .tools{flex-wrap:wrap}.crm .tools select{max-width:100%}}
