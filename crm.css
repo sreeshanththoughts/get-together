@@ -44,3 +44,23 @@
 @media(max-width:980px){.crm{display:block}.rail{display:flex;gap:6px;height:auto;overflow:auto;position:static;padding:10px}.brand{margin:0 14px;font-size:20px}.rail a{padding:10px;margin:0}.local{display:none}.crm .content{padding:22px 3%}}
 @media(max-width:740px){.columns{display:block}.crm .metrics{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.crm .metrics a{margin:0;padding:14px;font-size:13px}.crm .metrics b{font-size:22px}.crm .panel{padding:15px}.crm h1{font-size:30px}.crm .top small{font-size:10px;letter-spacing:0}.crm .avatar{display:none}.crm .entry{gap:6px}.crm .counts{font-size:12px}.crm .top button{font-size:13px;padding:10px}.crm .metrics svg{width:16px}.crm small{font-size:12px}}
 .rail .local{position:static;margin:16px 0;display:block}.rail .local button{white-space:nowrap}@media(max-width:980px){.rail .local{margin:0}}
+
+.crm .play main{max-width:900px;margin:0;padding:0}
+.crm .play fieldset{min-width:0}
+.crm .play nav{display:flex;gap:6px;background:white;border:1px solid #dfe7e1;border-radius:15px;padding:5px;margin:0 0 18px}
+.crm .play nav button{flex:1;min-width:0;margin:0;padding:10px 6px}
+.crm .play button{white-space:normal;margin:5px 0;max-width:100%}
+.crm .play button.soft,.crm .play button[aria-pressed=false],.crm .play button.plain{background:#e7f1ec;color:#175548}
+.crm .play nav button[aria-pressed=false]{background:transparent}
+.crm .play section,.crm .play form,.crm .play details{border:1px solid #dfe7e1;border-radius:18px;background:white;margin:12px 0;width:100%;max-height:none}
+.crm .play .team{border-left:6px solid #21816b}
+.crm .play .team1{border-left-color:#b44d71}
+.crm .play .team2{border-left-color:#266897}
+.crm .play .team3{border-left-color:#d35929}
+.crm .play .live{background:#fff1c9}
+.crm .play h1,.crm .play h2{font:650 20px/1.3 system-ui;letter-spacing:-.02em;margin:12px 0}
+.crm .play input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none}
+.crm .play article{background:white;padding:12px;border-radius:12px;margin:5px 0}
+.crm .play input{margin:6px 0}
+.crm .play [role=alert]{color:#922a19}
+@media(max-width:480px){.crm .play nav button{gap:4px;font-size:14px}.crm .play nav svg{display:none}.crm .play section,.crm .play form{padding:13px}.crm .play .row{flex-wrap:wrap}}
