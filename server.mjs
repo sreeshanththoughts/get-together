@@ -153,6 +153,7 @@ const ips=Object.entries(networkInterfaces()).filter(([name])=>!name.startsWith(
 let port=Number(process.env.PORT||3030)
 const hosts=new Set()
 const page=readFileSync(resolve(root,'dist/index.html'),'utf8').replace('<head>','<head><meta name="event-server" content="local">')
+const familyImg=existsSync(resolve(root,'dist/family.webp'))?readFileSync(resolve(root,'dist/family.webp')):null
 const files=new Map([...page.matchAll(/"(\/assets\/[\w.-]+)"/g)].map(([,p])=>[p,readFileSync(resolve(root,'dist'+p))]))
 const app=createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
@@ -161,12 +162,13 @@ const app=createServer(async(req,res)=>{
  res.setHeader('X-Frame-Options','DENY')
  const host=req.headers.host
  function send(status,value,type='application/json'){
-  res.writeHead(status,{'Content-Type':type+'; charset=utf-8'})
+  res.writeHead(status,{'Content-Type':type.startsWith('image/')?type:type+'; charset=utf-8'})
   res.end(type==='application/json'?JSON.stringify(value):value)
  }
  if(!hosts.has(host))return send(403,{error:'Unknown host'})
  const url=req.url.split('?')[0]
  if(req.method==='GET'&&(url==='/'||routes.includes(url)))return send(200,page,'text/html')
+ if(req.method==='GET'&&url==='/family.webp'&&familyImg)return send(200,familyImg,'image/webp')
  if(req.method==='GET'&&files.has(url))return send(200,files.get(url),url.endsWith('.css')?'text/css':'text/javascript')
  if(req.method!=='POST'||url!=='/api')return send(404,{error:'Not found'})
  if(req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,{error:'Invalid origin'})

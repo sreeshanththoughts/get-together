@@ -27,7 +27,7 @@ export default function Hunt({ticket=''}){
  <label>Player name<input required maxLength={50} name="name" placeholder="First name and initial"/></label>
  {!guest&&<label>Chit<select name="team"><option value="draw">Random digital chit</option>{colors.map((c,i)=><option key={c} value={i}>Paper chit · {c}</option>)}</select></label>}
  <button disabled={busy}>{guest?'Join & draw my chit':'Add player'}</button></form>
- return <main className="hunt"><h2>Treasure Hunt</h2><p>Hosted by Murali · Prize {prize}</p>
+ return <main className="hunt">{guest&&<img className="family-art" src="/family.webp" alt="2026 Family Get Together"/>}<h2>Treasure Hunt</h2><p>Hosted by Murali · Prize {prize}</p>
  {error&&<p role="alert">{error}</p>}
  {guest?state&&(state.team==null?join:<section><h2>Your team is {colors[state.team]}</h2>Meet Murali for your first clue.</section>):state&&<>
  <p>Teams are separate from the main games. Each team solves a clue to find the next one. The first team to return with the final token wins.</p>

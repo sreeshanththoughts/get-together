@@ -29,7 +29,7 @@ function Gate(){
    location.replace('/'+page.toLowerCase())
   }catch(e){report(e.message);wait(false)}
  }
- return <main style={{paddingTop:'10vh'}}><form onSubmit={submit}><Flower2 size={38}/><small>25 DECEMBER 2026</small><h1>Kutumba</h1><p>Family get-together · Organizer sign-in</p><label>Organizer key<input type="password" name="key" required autoComplete="current-password"/></label><button disabled={busy}>{busy?'Opening…':'Open dashboard →'}</button><p role="alert">{problem}</p></form></main>
+ return <main style={{paddingTop:'6vh'}}><form onSubmit={submit}><img className="family-art" src="/family.webp" alt="Kutumba 2026 Family Get Together"/><small>25 DECEMBER 2026</small><h1>Kutumba</h1><p>Family get-together · Organizer sign-in</p><label>Organizer key<input type="password" name="key" required autoComplete="current-password"/></label><button disabled={busy}>{busy?'Opening…':'Open dashboard →'}</button><p role="alert">{problem}</p></form></main>
 }
 function App(){
  const [description,describe]=useState('')
@@ -37,7 +37,7 @@ function App(){
  const [db,set]=useState(),[error,err]=useState(''),[modal,edit]=useState(null),[query,search]=useState(''),[filter,choose]=useState('All'),[busy,lock]=useState(false)
  useEffect(()=>{document.querySelector('.rail .current')?.scrollIntoView({block:'nearest',inline:'nearest'})},[!!db])
  useEffect(()=>{api().then(set).catch(e=>err(e.message))},[])
- if(!db)return <div style={{padding:32}}>{error?<div role="alert">{error}{!isLocal&&<button onClick={logout}>Sign out</button>}</div>:<div className="waiting" role="status">Opening Kutumba…</div>}</div>
+ if(!db)return <div style={{padding:32}}>{error?<div role="alert">{error}{!isLocal&&<button onClick={logout}>Sign out</button>}</div>:<div className="waiting" role="status"><img src="/family.webp" alt="2026 Family Get Together"/>Opening Kutumba…</div>}</div>
  const {people,expenses,items}=db
  const adults=people.filter(x=>x.age==='Adult'),kids=people.filter(x=>x.age==='Kid'),paid=adults.filter(x=>x.paid),missing=paid.filter(x=>!Number(x.amount))
  const costs=[...expenses,...supplyExpenses(items)].sort((a,b)=>(b.date||'').localeCompare(a.date||''))
@@ -126,7 +126,7 @@ function App(){
  {page==='Schedule'&&<Schedule agenda={db.agenda} people={people} save={save} busy={busy}/>}
  {page==='Games'&&<div className="play"><a className="more" href="/schedule">25–26 Dec · See schedule and quiz host →</a><Family/></div>}
  {page==='Dashboard'&&<>
- <div className="panel quick"><a href="/schedule">25–26 Dec · Event schedule →</a><a href="/games">Four-team games →</a></div>
+ <div className="panel hero-card"><img src="/family.webp" alt="Kutumba family get-together"/><div><b>Kutumba 2026 · 25–26 December</b><p>Organise members, kids, supplies, expenses, schedule, team games, Mafia, and Treasure Hunt.</p><div className="quick"><a href="/schedule">25–26 Dec · Event schedule →</a><a href="/games">Team games, Mafia &amp; Hunt →</a></div></div></div>
  <div className="metrics">{[['Paid members',paid.length,Math.max(pending,39-paid.length)+'–'+Math.max(pending,45-paid.length)+' estimated pending','members',Users],['Kids',kids.length,people.length+' total guests','kids',Baby],['Collected',missing.length&&missing.length===paid.length?'—':money(income),missing.length?missing.length+' amounts missing':'Recorded contributions','members',Wallet],['Expenses',money(spent),costs.length+' payments','expenses',Receipt],['Balance',missing.length?'—':money(income-spent),missing.length?'Awaiting amounts':'After expenses','expenses',LayoutDashboard]].map(([label,value,sub,path,Icon])=><a key={label} href={'/'+path}><Icon size={20}/>{label}<b>{value}</b><small>{sub}</small></a>)}</div>
  <div className="columns"><div>{card('Members · '+adults.length,'/members',<>{!!missing.length&&<button className="light" onClick={()=>open('Amount')}>Set missing contributions</button>}{adults.slice(0,5).map(person)}<a className="more" href="/members">View all members →</a></>)}
  <div className="panel"><h2>Meal preferences · {adults.length}</h2><div className="counts">{meals.map(m=><div key={m}><b>{adults.filter(p=>(p.meal||'Unknown')===m).length}</b>{m}</div>)}</div></div></div>

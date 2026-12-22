@@ -13,6 +13,9 @@ async function post(action,args={},ticket=''){
 try{
  const page=await(await fetch(base)).text()
  assert.ok(page.includes('event-server'))
+ const imgRes=await fetch(base+'/family.webp')
+ assert.equal(imgRes.status,200)
+ assert.equal(imgRes.headers.get('content-type'),'image/webp')
  for(const [,path] of page.matchAll(/"(\/assets\/[^"]+)"/g))assert.equal((await fetch(base+path)).status,200)
  for(let i=0;i<8;i++)await post('add',{name:'Guest '+i,age:'Adult',meal:'Veg'})
  const [,home]=await post('list')

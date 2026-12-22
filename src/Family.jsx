@@ -17,7 +17,7 @@ function Scoreboard(){
   update(result.people)
   return result
  }
- return <main><header><strong>2026 Get Together</strong></header><Teams staff={false} people={people} rpc={read}/></main>
+ return <main><header><strong>2026 Get Together</strong></header><img className="family-art" src="/family.webp" alt="2026 Family Get Together"/><Teams staff={false} people={people} rpc={read}/></main>
 }
 
 export default function Family(){
@@ -70,7 +70,7 @@ function Event(){
  return <main>
  {error&&<p role="alert">{error}</p>}
  <fieldset disabled={busy&&!!home}>
- {busy&&!home?<div role="status">Opening games…</div>:!home?<button onClick={()=>run(()=>refresh(''))}>Load guest list</button>:<>
+ {busy&&!home?<div className="waiting" role="status"><img src="/family.webp" alt="2026 Family Get Together"/>Opening games…</div>:!home?<button onClick={()=>run(()=>refresh(''))}>Load guest list</button>:<>
  {!code&&<><p>{isLocal?'Host · Saved on this computer':'Host · Encrypted online'}</p>{home.links?.length>0&&<details className="sharing"><summary>Share the scoreboard</summary><p>{isLocal?'Send this link to guests on the same Wi-Fi. It changes when the server restarts.':'Send this link to guests to follow live team scores.'}</p>{home.links.map(link=><div key={link}><a href={link} target="_blank" rel="noreferrer">{link}</a><button className="soft" onClick={async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(link);b.textContent='Copied'}catch{prompt('Copy this link',link)}}}>Copy link</button></div>)}</details>}<nav>{['Teams','Mafia','Treasure Hunt'].map(x=><button key={x} aria-pressed={x===page} onClick={()=>{P(x);run(()=>refresh())}}>{x}</button>)}</nav></>}
  {page==='Treasure Hunt'?<Hunt/>:page==='Teams'?<Teams people={people} staff={staff} rpc={localTeams}/>:<Mafia home={home} room={room} code={code} people={people} staff={staff} enter={enter} act={act}/>}
  </>}

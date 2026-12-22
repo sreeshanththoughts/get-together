@@ -5,8 +5,9 @@
 <meta name="theme-color" content="#faf8f1">
 <title>2026 Get Together</title>
 </head><body><style>
-.waiting{display:grid;justify-items:center;align-content:center;gap:14px;min-height:45vh;color:#18574c;font:600 16px system-ui}
-.waiting:before{content:"";height:28px;width:28px;border:3px solid #d5e5df;border-top-color:#18574c;border-radius:50%;animation:spin .8s linear infinite}
+.waiting{display:grid;justify-items:center;align-content:center;gap:14px;min-height:45vh;color:#18574c;font:600 16px system-ui;text-align:center}
+.waiting img{width:min(220px,56vw);height:auto;display:block}
+.waiting:after{content:"";height:26px;width:26px;border:3px solid #d5e5df;border-top-color:#18574c;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.waiting:before{animation:none}}
-</style><div id="root"><div class="waiting" style="min-height:90vh" role="status">Opening Kutumba…</div></div><script type="module" src="/src/main.jsx"></script></body></html>
+@media(prefers-reduced-motion:reduce){.waiting:after{animation:none}}
+</style><div id="root"><div class="waiting" style="min-height:90vh" role="status"><img src="/family.webp" alt="2026 Family Get Together"/>Opening Kutumba…</div></div><script type="module" src="/src/main.jsx"></script></body></html>
