@@ -1,4 +1,4 @@
-import {cloud} from './cloud.js'
+import {cloud} from './client.js'
 
 import Teams from './Teams.jsx'
 import Village from './Village.jsx'
@@ -40,7 +40,7 @@ export default function Family(){
 }
 function Event(){
  const [home,H]=useState(),[room,R]=useState(),[code,C]=useState(sessionStorage.room||'')
- const [page,P]=useState(code?'Mafia':'Guests'),[edit,E]=useState(),[query,Q]=useState('')
+ const [page,P]=useState(code?'Mafia':'Teams'),[edit,E]=useState(),[query,Q]=useState('')
  const [busy,B]=useState(true),[error,F]=useState(''),[signed,S]=useState(false)
  const [card,K]=useState(),[counts,D]=useState({})
  const [demo,preview]=useState(false)
@@ -90,9 +90,10 @@ function Event(){
  const mine=players.find(p=>p.mine),veg=people.filter(p=>p.meal==='Veg').length
  const roles={mafia:Math.floor(n/3),doctor:1,detective:1,...counts}
  const villagers=n-roles.mafia-roles.doctor-roles.detective
+ if(busy&&!home)return <div className="waiting" role="status">Loading games…</div>
  if(demo)return <main><Teams exit={()=>preview(false)}/></main>
  return <main>
- <header><strong><Sprout/> 2026 Get Together</strong>{signed&&<button className="plain" onClick={()=>run(async()=>{await client.auth.signOut({scope:'local'});sessionStorage.removeItem('room');location.replace('/')})}>Sign out</button>}</header>
+
  {error&&<p role="alert">{error}</p>}
  <fieldset disabled={busy&&!!home}>
  {!home&&offline?<button onClick={()=>run(()=>refresh(''))}>Load guest list</button>:!home?<section className="welcome"><Village/><h1>Welcome, family!</h1><p>See who’s coming and play team games or Mafia.</p>
@@ -100,12 +101,12 @@ function Event(){
  const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin,queryParams:{prompt:'select_account'}}})
  if(error)throw error
  })}>{busy?'Please wait…':'Sign in with Gmail'}</button>}<button className="soft" onClick={()=>preview(true)}>Try team games</button></section>:<>
- {!code&&!edit&&<><p>{offline?'Host · Saved online':home.me.name+' · '+home.me.access}</p>{offline&&home.links?.length>0&&<details className="sharing"><summary>Share the scoreboard</summary><p>Send this link to guests on the same Wi-Fi. It changes when the server restarts.</p>{home.links.map(link=><div key={link}><a href={link} target="_blank" rel="noreferrer">{link}</a><button className="soft" onClick={async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(link);b.textContent='Copied'}catch{prompt('Copy this link',link)}}}>Copy link</button></div>)}</details>}<nav>{['Guests','Teams','Mafia'].map(x=><button key={x} aria-pressed={x===page} onClick={()=>{P(x);run(()=>refresh())}}>{x==='Guests'?<Users/>:x==='Mafia'?<Moon/>:null}{x}</button>)}</nav></>}
+ {!code&&!edit&&<>{offline&&home.links?.length>0&&<details className="sharing"><summary>Share the scoreboard</summary><p>Send this link to guests on the same Wi-Fi. It changes when the server restarts.</p>{home.links.map(link=><div key={link}><a href={link} target="_blank" rel="noreferrer">{link}</a><button className="soft" onClick={async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(link);b.textContent='Copied'}catch{prompt('Copy this link',link)}}}>Copy link</button></div>)}</details>}<nav>{['Teams','Mafia','Guests'].map(x=><button key={x} aria-pressed={x===page} onClick={()=>{P(x);run(()=>refresh())}}>{x==='Guests'?<Users/>:x==='Mafia'?<Moon/>:null}{x}</button>)}</nav></>}
  {edit?<form onSubmit={e=>{e.preventDefault();act(edit.id?'edit':'add',edit)}}>
  <h1>{edit.id?'Edit guest':'Add guest'}</h1>
  <label>Name<input required maxLength={60} value={edit.name} onChange={e=>E({...edit,name:e.target.value})}/></label>
  {!offline&&<label>Gmail for sign-in (optional)<input type="email" pattern=".+@gmail[.]com" readOnly={!!people.find(p=>p.id===edit.id)?.email} value={edit.email||''} onChange={e=>E({...edit,email:e.target.value.toLowerCase()})}/></label>}
- {Object.entries({meal:['Veg','Non-veg'],age:['Adult','Kid']}).map(([key,opts])=><nav key={key}>{opts.map(x=><button type="button" key={x} aria-pressed={edit[key]===x} onClick={()=>E({...edit,[key]:x})}>{x}</button>)}</nav>)}
+ {Object.entries({meal:['Veg','Non-veg','Unknown'],age:['Adult','Kid']}).map(([key,opts])=><nav key={key}>{opts.map(x=><button type="button" key={x} aria-pressed={edit[key]===x} onClick={()=>E({...edit,[key]:x})}>{x}</button>)}</nav>)}
  <button>Save guest</button><button type="button" className="plain" onClick={()=>E(null)}>Cancel</button>
  {offline&&edit.id&&<button type="button" className="soft" onClick={()=>confirm('Remove '+edit.name+'?')&&act('delete',{id:edit.id})}>Remove guest</button>}
  {home.me.access==='Admin'&&edit.id&&edit.email&&edit.access!=='Admin'&&<button type="button" className="soft" onClick={()=>confirm('Change volunteer access for '+edit.name+'?')&&act('access',{id:edit.id})}>{edit.access==='Member'?'Make volunteer':'Remove volunteer access'}</button>}
