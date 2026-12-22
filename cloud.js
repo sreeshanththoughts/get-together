@@ -3,7 +3,7 @@ const hash=s=>crypto.subtle.digest('SHA-256',encoder.encode(s))
 const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
 async function request(secret,extra={}){
  const pub='sb_publishable_oqzjhZgIobf-GKRHYYBMMA_wivuclGZ'
- const res=await fetch('https://hulmegaasfnsicdeuwqo.supabase.co'+'/rest/v1/rpc/kutumba_host_26',{method:'POST',headers:{apikey:pub,'Content-Type':'application/json'},body:JSON.stringify({proof:hex(await hash('auth:'+secret)),...extra})})
+ const res=await fetch('https://hulmegaasfnsicdeuwqo.supabase.co'+'/rest/v1/rpc/kutumba_host_26_v2',{method:'POST',headers:{apikey:pub,'Content-Type':'application/json'},body:JSON.stringify({proof:hex(await hash('auth:'+secret)),...extra})})
  const data=await res.json()
  if(!res.ok)throw Error(data.message||'Unable to load event')
  return data
@@ -13,7 +13,7 @@ function encode(bytes){
  for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384))
  return btoa(s)
 }
-export async function cloud(action,args={},secret=sessionStorage.organizer){
+export async function cloud(action,args={},secret){
  if(!secret)throw Error('Sign in with the organizer key.')
  const key=await crypto.subtle.importKey('raw',await hash('data:'+secret),'AES-GCM',false,['encrypt','decrypt'])
  const {sealed,revision}=await request(secret)
