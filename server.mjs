@@ -115,7 +115,9 @@ function localCall(action,args={}){
    case 'view':return {...room,players:players.map(({secret,...p})=>p)}
    case 'manual':add(name);break
    case 'guests':
-    for(const guest of people)if(!players.some(p=>p.name.toLowerCase()===guest.name.toLowerCase()))add(guest.name)
+    for(const label of (Array.isArray(args.names)?args.names.map(x=>String(x).trim()).filter(Boolean):people.map(g=>g.name))){
+     if(!players.some(p=>p.name.toLowerCase()===label.toLowerCase()))add(label)
+    }
     break
    case 'remove':room.players=players.filter(p=>p.id!==args.id);break
    case 'start':{

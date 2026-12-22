@@ -1,0 +1,46 @@
+.mafia-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mafia-phase{display:flex;gap:8px;margin:12px 0}
+.mafia-phase button{flex:1;margin:0}
+.mafia-script{margin:8px 0 14px;padding:12px 14px;border-radius:14px;background:#eef5f1;color:#17473c;font-size:14px;transition:background .35s ease,color .35s ease}
+.mafia-script.night{background:#122b33;color:#dff3ee}
+.mafia-stage{position:relative;width:min(100%,480px);aspect-ratio:1/1;min-height:300px;margin:18px auto;border-radius:26px;background:radial-gradient(circle at center,#f6faf6 0%,#e5efe9 100%);border:1px solid #d5e2da;overflow:hidden;transition:background .45s ease,border-color .45s ease,box-shadow .45s ease}
+.mafia-stage.night{background:radial-gradient(circle at center,#193b42 0%,#0d2228 100%);border-color:#264c56;box-shadow:inset 0 0 40px #06141888}
+.mafia-table-ring{position:absolute;left:50%;top:50%;width:45%;height:45%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c7a66,#134a3e);border:6px solid #c9974c;box-shadow:0 10px 26px #0c2c2444,inset 0 0 18px #07271f66;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:10px;transition:transform .4s ease,border-color .4s ease}
+.mafia-stage.night .mafia-table-ring{background:radial-gradient(circle at 35% 30%,#214e5d,#0d2732);border-color:#69b3b8;box-shadow:0 0 28px #4cc9b033,inset 0 0 22px #04131a88}
+.mafia-table-ring b{font-size:clamp(14px,3.2vw,18px);line-height:1.15}
+.mafia-table-ring small{color:#d8efe7;font-size:clamp(11px,2.5vw,13px);margin-top:4px}
+.mafia-stage button.mafia-seat{position:absolute;transform:translate(-50%,-50%);width:auto;min-height:0;padding:6px 10px;margin:0;border-radius:999px;background:#ffffff;color:#143d35;border:2px solid #b8cec2;box-shadow:0 4px 12px #0f3a2e1a;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:6px;max-width:118px;transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),transform .25s ease,border-color .2s ease,background .2s ease;animation:mafiaSeatIn .38s cubic-bezier(.22,1,.36,1) both}
+.mafia-stage button.mafia-seat:hover{transform:translate(-50%,-50%) scale(1.05)}
+.mafia-stage button.mafia-seat.selected{background:#12604d;color:#fff;border-color:#ffd07b;box-shadow:0 0 0 4px #ffd07b55;z-index:2}
+.mafia-stage.night button.mafia-seat{background:#1a3d47;color:#eef9f6;border-color:#4b7d88}
+.mafia-stage.night button.mafia-seat.selected{background:#237a6c;color:#fff;border-color:#ffd07b}
+.mafia-stage button.mafia-seat.compact{padding:4px 8px;font-size:11.5px;max-width:96px}
+.mafia-seat-dot{width:22px;height:22px;border-radius:50%;background:#dcebe3;color:#15473c;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.mafia-seat.selected .mafia-seat-dot{background:#ffd07b;color:#153e34}
+.mafia-seat span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mafia-tray{background:#fff8e6;border:1px solid #ead8aa;border-radius:16px;padding:14px;margin:12px 0;animation:mafiaPop .22s ease-out}
+.mafia-tray-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mafia-tray-actions button{flex:1 1 140px;margin:0}
+.mafia-bench{background:#f3f5f3;border:1px dashed #bcc9c1;border-radius:18px;padding:16px;margin:14px 0}
+.mafia-out-list{display:grid;gap:8px;margin-top:10px}
+.mafia-out-card{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #dce4df;border-radius:12px;padding:10px 12px;animation:mafiaSlideBack .35s cubic-bezier(.22,1,.36,1) both}
+.mafia-out-card b{color:#5e706a;text-decoration:line-through}
+.mafia-out-card button{width:auto;min-height:38px;padding:6px 12px;margin:0}
+.mafia-summary{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+.mafia-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px 12px;max-height:240px;overflow:auto;margin:10px 0;padding:4px 0}
+.mafia-checklist label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;font-size:14px;cursor:pointer}
+.mafia-checklist input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0;flex:none;accent-color:#12604d}
+.mafia-quick-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mafia-quick-btns button{flex:1 1 120px;min-height:40px;padding:8px 10px;margin:0;font-size:14px}
+@keyframes mafiaSeatIn{from{opacity:0;transform:translate(-50%,-50%) scale(.65)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes mafiaSlideBack{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mafiaPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){
+ .mafia-stage{min-height:285px}
+ .mafia-stage button.mafia-seat{padding:5px 8px;font-size:12px;max-width:94px}
+ .mafia-stage button.mafia-seat.compact{padding:3px 7px;font-size:11px;max-width:82px}
+ .mafia-seat-dot{width:18px;height:18px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mafia-seat,.mafia-out-card,.mafia-tray,.mafia-table-ring,.mafia-stage,.mafia-script{animation:none;transition:none}
+}

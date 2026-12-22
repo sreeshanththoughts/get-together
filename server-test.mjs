@@ -38,5 +38,8 @@ try{
  assert.equal(room.round,1)
  assert.equal(room.players[0].secret,undefined)
  assert.equal((await post('show',{code,id:room.players[0].id},ticket))[0],403)
+ const [,pickCode]=await post('create')
+ await post('guests',{code:pickCode,names:['Guest 0','Guest 2']})
+ assert.deepEqual((await post('view',{code:pickCode}))[1].players.map(p=>p.name),['Guest 0','Guest 2'])
  console.log('HTTP host, assets, guests, score updates, prompt privacy, viewer permissions and Mafia passed')
 }finally{app.close();rmSync(dir,{recursive:true,force:true})}
